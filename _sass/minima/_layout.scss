@@ -1,102 +1,4 @@
-/**
- * Site header
- */
-.site-header {
-  border-top: none;
-  border-bottom: 1px solid $border-color;
-  padding: ($spacing-unit * 1.75) 0 $spacing-unit;
-
-  // Positioning context for the mobile navigation icon
-  position: relative;
-}
-
-// Shrink-wraps to the rendered width of the name, so the rule above it
-// (width: 100%) always matches regardless of font size or viewport.
-.name-block {
-  display: inline-block;
-}
-
-.name-rule {
-  display: block;
-  width: 100%;
-  height: 3px;
-  margin-bottom: 10px;
-  border-radius: 2px;
-  background-color: $brand-color;
-}
-
-.site-title {
-  @include relative-font-size(2.5);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin-bottom: 0;
-
-  @include media-query($on-palm) {
-    @include relative-font-size(2);
-  }
-
-  &,
-  &:visited {
-    color: $text-color;
-  }
-
-  &:hover {
-    color: $brand-color;
-  }
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: $spacing-unit 0 0;
-
-  .page-link {
-    font-family: $mono-font-family;
-    @include relative-font-size(0.8125);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: $grey-color;
-    line-height: 1;
-    padding: 8px 14px;
-    border: 1px solid $border-color;
-    border-radius: 999px;
-    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
-
-    &:hover {
-      color: $text-color;
-      border-color: $grey-color;
-      text-decoration: none;
-    }
-  }
-
-  .page-link--active {
-    color: $text-color;
-    background-color: $brand-color;
-    border-color: $brand-color;
-
-    &:hover {
-      color: $text-color;
-      border-color: $brand-color;
-    }
-  }
-}
-
-
-
-/**
- * Site footer
- */
-.site-footer {
-  border-top: 1px solid $grey-color-light;
-  margin-top: $spacing-unit 0;
-}
-
-.footer-heading {
-  @include relative-font-size(1.125);
-  margin-bottom: $spacing-unit / 2;
-}
+// The header, footer and landing page are styled in assets/css/landscape.css
 
 .contact-list,
 .social-media-list {
@@ -111,36 +13,6 @@
   }
 }
 
-.header-col-wrapper {
-  @include relative-font-size(0.9375);
-  color: $grey-color;
-  display: flex;
-  align-items: flex-start;
-  gap: $spacing-unit;
-  margin-left: 0;
-
-  @include media-query($on-palm) {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-.header-col {
-  margin-bottom: 0;
-  padding-left: 0;
-}
-
-.header-col-1 {
-  flex: none;
-}
-
-.header-col-2 {
-  flex: 1;
-  min-width: 0;
-}
-
-
-
 /**
  * Page content
  */
@@ -150,10 +22,14 @@
 }
 
 .page-heading {
-  @include accent-rule;
-  @include relative-font-size(2);
+  @include relative-font-size(2.625);
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.05;
+
+  @include media-query($on-laptop) {
+    @include relative-font-size(2.25);
+  }
 }
 
 .post-list-heading {
@@ -210,7 +86,6 @@
 }
 
 .post-title {
-  @include accent-rule;
   @include relative-font-size(2.625);
   font-weight: 700;
   letter-spacing: -0.02em;

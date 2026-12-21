@@ -4,6 +4,10 @@ title: Speaking
 permalink: /speaking/
 ---
 
+I stand up in front of developers, security teams and product people and talk about identity: who your users are, how they prove it, and why getting that wrong costs you customers.
+
+That has meant explaining OAuth from first principles in Paris, making the case for treating identity as code at DevSecCon in London, and showing a room full of product managers what a login page has to do with keeping customers. Some of these are conference talks, some are webinars, and one is a hands-on workshop where you leave with a working app.
+
 # Speaker Bio
 
 > Andy March is an engineering manager at Okta where he leads a distributed development team of engineers helping technical sellers demonstrate the impact of fantastic identity experiences.

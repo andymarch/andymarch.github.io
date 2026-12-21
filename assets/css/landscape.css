@@ -1,0 +1,174 @@
+/* Landing page, site header, river footer and page transitions.
+   Plain CSS rather than Sass: it uses features the GitHub Pages Sass compiler does not understand. */
+/* Atkinson Hyperlegible, hosted here under the SIL Open Font License (assets/fonts/OFL.txt) */
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/atkinson-400-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/atkinson-400-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: italic; font-weight: 700; font-display: swap; src: url(../fonts/atkinson-700-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: italic; font-weight: 700; font-display: swap; src: url(../fonts/atkinson-700-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/atkinson-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/atkinson-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/atkinson-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/atkinson-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { --bg:#1a1a1a; --text:#fff; --soft:#b8b8b8; --red:#d0353d; --edge:clamp(22px,5vw,96px); }
+:focus-visible { outline:3px solid var(--red); outline-offset:4px; border-radius:2px; }
+
+/* ---- line art ---- */
+.art path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.s,.o { stroke:#dcdcdc; }
+.art path.o { fill:var(--bg); }
+.f { stroke:#777; }
+.t { stroke:#707070; stroke-width:.9; }
+.r { stroke:var(--red); }
+.ripple { stroke:#6e6e6e; stroke-width:1.4; animation:ripple 9s var(--d) ease-in-out infinite; }
+.band { animation:sway 7s var(--d) ease-in-out infinite; }
+.swan { transform:translateX(var(--x)); animation:swim var(--swim) var(--at) linear infinite; }
+.geese { animation:geese 70s 3s linear infinite both; }
+.paused .ripple,.paused .band,.paused .swan,.paused .geese { animation-play-state:paused; }
+@keyframes ripple { 0%,100% { transform:translateX(-14px); opacity:.25; } 50% { transform:translateX(14px); opacity:.9; } }
+@keyframes sway { 0%,100% { transform:translateX(calc(var(--a) * -1)); } 50% { transform:translateX(var(--a)); } }
+@keyframes swim { from { transform:translateX(var(--from)); } to { transform:translateX(var(--to)); } }
+@keyframes geese { from { transform:translate(200px,20px); opacity:0; } 8% { opacity:1; } to { transform:translate(2600px,-90px); } }
+/* seasons: leaves, snow, falling leaves, Christmas and fireworks */
+.leaf { fill:#8a8a8a !important; stroke:none; }
+.leaf.alt { fill:#b4b4b4 !important; }
+.leaf.spring { fill:#bdbdbd !important; }
+.leaf.spring.alt { fill:#f2f2f2 !important; }
+.leaf.autumn { fill:var(--red) !important; }
+.leaf.autumn.alt { fill:#8c2a30 !important; }
+.bauble { fill:var(--red) !important; stroke:none; }
+.flake { stroke:#d8d8d8; }
+#snow,.sway { position:absolute; inset:0; }
+.sway { animation:sway 5s var(--d) ease-in-out infinite; }
+.sheet { position:absolute; left:0; top:-100%; width:100%; height:200%; animation:snow var(--fall) linear infinite; }
+.falling { transform:translate(var(--x),var(--y)); animation:falling var(--fall) var(--at) linear infinite; }
+.ray { stroke-width:2; animation:ray 8.5s var(--at) ease-out infinite both; }
+.rocket { stroke:#8a8a8a; animation:rocket 8.5s var(--at) ease-out infinite both; }
+.paused :is(.sway,.sheet,.falling,.ray,.rocket),.river.paused :is(.ripple,.swan) { animation-play-state:paused; }
+@keyframes snow { to { transform:translateY(50%); } }
+@keyframes falling {
+  from { transform:translate(var(--x),var(--top)) rotate(-70deg); }
+  12.5% { transform:translate(calc(var(--x) + var(--a) * .7),calc(var(--top) * .875)) rotate(-10deg); }
+  25% { transform:translate(calc(var(--x) + var(--a)),calc(var(--top) * .75)) rotate(60deg); }
+  37.5% { transform:translate(calc(var(--x) + var(--a) * .7),calc(var(--top) * .625)) rotate(105deg); }
+  50% { transform:translate(var(--x),calc(var(--top) * .5)) rotate(80deg); }
+  62.5% { transform:translate(calc(var(--x) - var(--a) * .7),calc(var(--top) * .375)) rotate(10deg); }
+  75% { transform:translate(calc(var(--x) - var(--a)),calc(var(--top) * .25)) rotate(-55deg); }
+  87.5% { transform:translate(calc(var(--x) - var(--a) * .7),calc(var(--top) * .125)) rotate(-20deg); }
+  to { transform:translate(var(--x),10px) rotate(50deg); }
+}
+@keyframes rocket { 0% { transform:translate(var(--from)); opacity:1; } 11% { transform:translate(0,0); opacity:.6; } 12%,100% { transform:translate(0,0); opacity:0; } }
+@keyframes ray { 0%,11% { transform:scale(.04); opacity:0; } 11.5% { opacity:1; } 21% { transform:scale(1); opacity:1; } 34%,100% { transform:translateY(16px) scale(1.06); opacity:0; } }
+@media (max-aspect-ratio:1/1) and (max-width:600px) { .art { --w:2.5px; } .flake { stroke:#8f8f8f; } }
+
+/* The landing page draws itself in from left to right */
+.landing .draw path[pathLength] { stroke-dasharray:1 2; stroke-dashoffset:1; opacity:0; animation:draw 1.3s calc(.5s + var(--t)) cubic-bezier(.4,0,.3,1) forwards; }
+.landing .draw path:is(.t,.leaf,.bauble) { stroke-dasharray:none; animation-name:show; }
+.landing .late { opacity:0; animation:show 1.6s 3.2s ease-out forwards; }
+.landing .line { transform-origin:0 50%; animation:extend 3.2s .3s linear backwards; }
+:is(.arrive,.settled) .landing :is(.draw path[pathLength],.late,.line) { animation:none; opacity:1; stroke-dashoffset:0; }
+@keyframes draw { 1% { opacity:1; } to { stroke-dashoffset:0; opacity:1; } }
+@keyframes show { to { opacity:1; } }
+@keyframes extend { from { transform:scaleX(0); } }
+
+/* ---- landing page ---- */
+.landing { min-height:100vh; min-height:max(600px,100svh); }
+.hero { position:relative; flex:1; }
+.view { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.view .art { position:absolute; inset:0; width:100%; height:100%; }
+.words { position:relative; z-index:1; max-width:1100px; padding:clamp(28px,6vh,72px) var(--edge) 0; font-size:18px; }
+.words h1 { margin:0; font-weight:700; font-size:clamp(61px,9vw,153px); line-height:.95; letter-spacing:-.035em; }
+.words .p-note { margin:.9em 0 0; max-width:27em; font-size:clamp(19px,1.5vw,25px); color:var(--soft); }
+.words .site-nav { margin-top:1.5em; gap:.4em 1.7em; font-size:clamp(21px,1.6vw,26px); }
+.words .page-link,.words .page-link:visited { color:var(--text); text-decoration:underline; text-decoration-color:var(--red); text-decoration-thickness:3px; text-underline-offset:.35em; }
+.words .page-link:hover { text-decoration-thickness:6px; }
+/* 24px icons in 44px targets, pulled left so the first icon lines up with the text */
+.words .social-media-list { display:flex; gap:4px; margin:clamp(10px,2vh,20px) 0 0 -10px; padding:0; }
+.words .social-media-list li { padding:0; }
+.words .social-media-list a { display:grid; place-items:center; width:44px; height:44px; }
+.words .svg-icon { width:24px; height:24px; padding:0; fill:var(--soft); }
+.words .svg-icon:hover { fill:var(--red); }
+@media (max-width:480px) { .words .site-nav { gap:.4em 1.15em; font-size:19px; } }
+
+/* ---- header on every other page ---- */
+.site-header { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:6px 20px; padding:22px var(--edge) 20px; border:0; }
+.site-title,.site-title:visited { margin:0; font-size:28px; font-weight:700; line-height:1; letter-spacing:-.035em; color:var(--text); }
+/* 18px icons in 34px targets */
+.site-header .social-media-list { display:flex; margin:0 auto 0 0; padding:0; }
+.site-header .social-media-list li { padding:0; }
+.site-header .social-media-list a { display:grid; place-items:center; width:34px; height:34px; }
+.site-header .svg-icon { width:18px; height:18px; padding:0; fill:var(--soft); }
+.site-header .svg-icon:hover { fill:var(--red); }
+.site-title:hover { color:var(--text); text-decoration:none; }
+.site-nav { display:flex; flex-wrap:wrap; gap:4px 24px; font-size:18px; font-weight:700; }
+.page-link,.page-link:visited { color:var(--soft); }
+.page-link:hover,.page-link--active,.page-link--active:visited { color:var(--text); text-decoration:none; }
+.line { position:absolute; left:0; right:0; background:var(--red); }
+.site-header .line { bottom:0; height:3px; }
+.page-content { padding:clamp(28px,6vh,60px) 0 clamp(48px,9vh,96px); }
+.page-heading { margin-bottom:28px; }
+.page-content .wrapper { margin:0 var(--edge); padding:0; }
+@media (max-width:480px) { .site-header { gap:6px 10px; } .site-header .social-media-list a { width:30px; } .site-nav { gap:4px 18px; font-size:17px; } }
+
+/* Nothing may be wider than a phone, or the river would stop short of the edge */
+.archive-filter { box-sizing:border-box; }
+.post-content,.post-list { overflow-wrap:anywhere; }
+.post-content td,.post-content th { overflow-wrap:normal; }
+
+/* ---- river footer ---- */
+.river { position:relative; flex:none; }
+.river .art { display:block; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.river { overflow-x:clip; }
+.pause { position:absolute; z-index:1; left:var(--edge); bottom:16px; appearance:none; padding:5px 14px; font:inherit; font-size:15px; color:var(--text); background:var(--bg); border:1px solid #828282; border-radius:99px; cursor:pointer; }
+.pause:hover { border-color:var(--text); }
+
+/* ---- about page ---- */
+.profile { margin-bottom:28px; }
+.profile .avatar { width:84px; height:84px; }
+@media (min-width:700px) {
+  .profile { float:right; width:200px; margin:0 0 24px 40px; }
+  .profile .avatar { width:100%; height:auto; box-sizing:border-box; }
+}
+@media (min-width:1180px) {   /* room for the photo beside the text column rather than inside it */
+  .page-content .wrapper { position:relative; }
+  .profile { float:none; position:absolute; top:0; left:calc(100% + 64px); margin:0; width:min(320px,calc(100vw - 2 * var(--edge) - 760px - 80px)); }
+}
+
+/* ---- social icons swipe in from left to right ---- */
+.social-media-list { animation:swipe .25s .1s ease-out backwards; }
+.landing .social-media-list { animation-delay:.3s; }
+.arrive .social-media-list { animation:none; }   /* the page transition does the swipe instead */
+@keyframes swipe { from { clip-path:inset(-6px 100% -6px -6px); } to { clip-path:inset(-6px); } }
+
+/* ---- page transitions: the red line, the name and the river are the same objects on every page ---- */
+@view-transition { navigation:auto; }
+.site-header .line,.landing .line { view-transition-name:line; }
+.words h1,.site-title { view-transition-name:name; width:fit-content; }
+.site-header .social-media-list { view-transition-name:social; width:fit-content; }
+.words .social-media-list { view-transition-name:home-social; width:fit-content; }
+.post-title,.page-heading { view-transition-name:title; width:fit-content; }
+.page-content { view-transition-name:body; }
+.view { view-transition-name:scene; }
+.river { view-transition-name:river; }
+::view-transition { background:#1a1a1a; }
+::view-transition-group(*) { animation-duration:.55s; animation-timing-function:cubic-bezier(.5,0,.15,1); }
+::view-transition-old(root) { animation-duration:.12s; }
+::view-transition-new(root) { animation-duration:.25s; animation-delay:.3s; }
+::view-transition-old(scene) { animation:sink .3s ease-in both; }
+::view-transition-new(scene) { animation:sink .45s .15s ease-in reverse both; }
+::view-transition-old(body) { animation:sink-body .12s ease-in both; }
+::view-transition-new(body) { animation:sink-body .3s .3s ease-in reverse both; }
+/* only-child: swipe when going to or from the home page; between other pages the icons stay still */
+::view-transition-new(social):only-child,::view-transition-new(home-social):only-child { animation:swipe .25s .15s ease-out both; }
+::view-transition-old(social):only-child,::view-transition-old(home-social):only-child { animation-duration:.12s; }
+@keyframes sink { to { transform:translateY(38vh); opacity:0; } }
+@keyframes sink-body { to { transform:translateY(18px); opacity:0; } }
+
+@media (prefers-reduced-motion:reduce) {
+  @view-transition { navigation:none; }
+  .art *,.view *,.line,.social-media-list { animation:none !important; }
+  .landing .draw path[pathLength],.landing .late { opacity:1; stroke-dashoffset:0; stroke-dasharray:none; }
+  .geese { transform:translate(480px,0); }
+  .rocket { display:none; }
+  .pause { display:none; }
+}

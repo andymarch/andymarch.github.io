@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+
+  {%- include head.html -%}
+
+  <body class="landing">
+
+    <main class="hero h-card">
+      <div class="words">
+        <h1 class="p-name">{{ site.title | escape }}</h1>
+        <p class="p-note">{{ site.description | escape }}</p>
+        {% include nav.html %}
+        {% include social.html %}
+      </div>
+      <div class="view">
+        <svg class="art late" id="sky" aria-hidden="true"></svg>
+        <svg class="art" id="scene" role="img" aria-label="Line drawing of Ely Cathedral beside a fen river with swans"></svg>
+        <div class="late" id="snow"></div>
+      </div>
+      <a class="u-url" rel="me" href="{{ "/" | absolute_url }}" hidden></a>
+    </main>
+
+    {% include river.html %}
+
+  </body>
+
+</html>

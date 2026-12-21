@@ -28,6 +28,9 @@
         if (next) {
           sentinel.setAttribute('data-next', next);
           sentinel.textContent = '';
+          // still on screen? observing again fires straight away
+          observer.unobserve(sentinel);
+          setTimeout(function () { observer.observe(sentinel); }, 0);
         } else {
           sentinel.removeAttribute('data-next');
           sentinel.textContent = '';
