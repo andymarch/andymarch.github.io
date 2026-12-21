@@ -14,13 +14,15 @@ layout: default
     {%- if posts.size > 0 -%}
     <ul class="post-list" id="post-list">
       {%- for post in posts -%}
+      {%- comment -%} The feed shows whole posts, so leave images and videos until they are nearly in view {%- endcomment -%}
+      {%- assign body = post.content | replace: '<img ', '<img loading="lazy" ' | replace: '<iframe ', '<iframe loading="lazy" ' -%}
       <li>
         {% if post.layout == 'tweet' %}
           <div>
             <a class="u-url" href="https://x.com/{{ site.twitter_username| cgi_escape | escape }}"><svg class="svg-icon"><use xlink:href="{{ '/assets/minima-social-icons.svg#x' | relative_url }}"></use></svg></a>
           </div>
           <span class="post-meta">{{ post.date | date: date_format }}</span>
-          <i>{{ post.content }}</i>
+          <i>{{ body }}</i>
         {% else %}
         <h3>
           <a class="post-link" href="{{ post.url | relative_url }}">
@@ -32,15 +34,15 @@ layout: default
         <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
           {% if post.content contains '<!--more-->' %}
               <div>
-                  {{ post.content | split:'<!--more-->' | first }}
+                  {{ body | split:'<!--more-->' | first }}
               </div>
               <input type="checkbox" class="read-more-state" id="{{ post.url }}"/>
               <div class="read-more">
-                  {{ post.content | split:'<!--more-->' | last }}
+                  {{ body | split:'<!--more-->' | last }}
               </div>
               <label for="{{ post.url }}" class="read-more-trigger"></label>
           {% else %}
-              {{ post.content }}
+              {{ body }}
           {% endif %}
         {% endif %}
         </article>

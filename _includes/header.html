@@ -1,32 +1,6 @@
-<header class="site-header" role="banner">
-  <data class="u-url" href="{{ "/" | relative_url }}"></data>
-
-  <div class="wrapper">
-
-    <div class="header-col-wrapper h-card">
-      <div class="header-col header-col-1">
-        <img class="avatar u-photo" src="http://gravatar.com/avatar/d7c78f8757327b65a637aece98939f01?s=150"/>
-      </div>
-      <div class="header-col header-col-2">
-        <ul class="contact-list">
-          <li>
-            <div class="name-block">
-              <span class="name-rule"></span>
-              <a href="https://andymarch.co.uk/" rel="me" class="u-url"><h1 class="site-title p-name">{{ site.title | escape }}</h1></a>
-            </div>
-          </li>
-            {%- if site.email -%}
-            <li><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-            {%- endif -%}
-            <li>{%- include social.html -%}</li>
-            <li>
-              <p class="p-note">{{- site.description | escape -}}</p>
-            </li>
-        </ul>
-      </div>
-
-    </div>
-
-  </div>
-
+<header class="site-header">
+  <a class="site-title" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+  {% include social.html %}
+  {% include nav.html %}
+  <div class="line"></div>
 </header>
