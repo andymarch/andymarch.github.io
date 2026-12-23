@@ -32,7 +32,9 @@ twitter_username: andymarch
 github_username:  andymarch
 linkedin_username: andymarch
 instagram_username: _andymarch_
-image: /assets/img/og-image.jpg
+twitter:
+  username: andymarch
+  card: summary
 
 # Explicit nav — otherwise every page with a title (including one-off talk
 # abstract pages like /customersinthecrosshairs/) would show up in the nav.
@@ -53,6 +55,15 @@ paginate: 8
 paginate_path: "/blog/page:num/"
 
 defaults:
+  # jekyll-seo-tag only reads the image from the page, so set it for every page.
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/img/og-image.jpg
+        width: 1200
+        height: 1200
+        alt: Andy March
   - scope:
       path: "assets/img"
     values:

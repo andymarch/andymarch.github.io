@@ -1,0 +1,24 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ site.author | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }},
+    "image": {{ "/assets/img/og-image.jpg" | absolute_url | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "jobTitle": "Engineering Manager",
+    "worksFor": { "@type": "Organization", "name": "Okta", "url": "https://www.okta.com" },
+    "homeLocation": { "@type": "Place", "name": "Near Cambridge, UK" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Kent" },
+    "knowsAbout": ["Engineering management", "Customer identity and access management (CIAM)", "OAuth", "OpenID Connect", "Application security"],
+    "sameAs": [
+      "https://www.linkedin.com/in/{{ site.linkedin_username }}",
+      "https://github.com/{{ site.github_username }}",
+      "https://x.com/{{ site.twitter_username }}"
+    ]
+  }
+}
+</script>

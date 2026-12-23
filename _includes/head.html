@@ -5,9 +5,18 @@
   {%- if page.layout == "landing" -%}
   <title>{{ site.title | escape }} | {{ site.tagline | escape }}</title>
   {%- seo title=false -%}
+  {%- elsif page.seo_title -%}
+  <title>{{ page.seo_title | escape }}</title>
+  {%- seo title=false -%}
   {%- else -%}
   {%- seo -%}
   {%- endif -%}
+  {%- if page.type == "photo" %}
+  <meta name="robots" content="noindex, follow">
+  {%- endif %}
+  {%- if page.profile_schema %}
+  {% include profile-schema.html %}
+  {%- endif %}
   <link rel="preload" href="{{ "/assets/fonts/atkinson-400-latin.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "/assets/fonts/atkinson-700-latin.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">

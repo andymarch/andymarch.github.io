@@ -1,0 +1,16 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ "/" | absolute_url }}</loc></url>
+{%- assign listed = "/about/,/speaking/,/blog/,/reading/,/archive/,/customersinthecrosshairs/" | split: "," %}
+{%- for path in listed %}
+  <url><loc>{{ path | absolute_url }}</loc></url>
+{%- endfor %}
+{%- for post in site.posts %}
+{%- unless post.type == "photo" %}
+  <url><loc>{{ post.url | absolute_url | xml_escape }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endunless %}
+{%- endfor %}
+</urlset>
