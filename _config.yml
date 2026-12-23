@@ -19,11 +19,12 @@
 # in the templates via {{ site.myvariable }}.
 
 title: Andy March
+tagline: Engineering Manager, Identity and Security # used in the homepage <title>
 author: Andy March
 email: mail@andymarch.co.uk
 description: >- # this means to ignore newlines until "baseurl:"
-  Leading an engineering team, working through a reading pile, and rarely
-  without a coffee in hand.
+  Engineering manager. I lead distributed teams that turn hard security
+  problems into working software.
 baseurl: "" # the subpath of your site, e.g. /blog
 show_excerpts: true
 url: "https://andymarch.co.uk" # the base hostname & protocol for your site, e.g. http://example.com
