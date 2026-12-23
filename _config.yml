@@ -23,8 +23,8 @@ tagline: Engineering Manager, Identity and Security # used in the homepage <titl
 author: Andy March
 email: mail@andymarch.co.uk
 description: >- # this means to ignore newlines until "baseurl:"
-  Engineering manager. I lead distributed teams that turn hard security
-  problems into working software.
+  Engineering manager. I lead distributed teams that solve identity problems,
+  close to the customer.
 baseurl: "" # the subpath of your site, e.g. /blog
 show_excerpts: true
 url: "https://andymarch.co.uk" # the base hostname & protocol for your site, e.g. http://example.com
