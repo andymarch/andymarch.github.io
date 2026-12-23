@@ -2,7 +2,7 @@
 layout: page
 title: About
 seo_title: Andy March, Engineering Manager in Cambridge, UK
-description: Engineering manager based near Cambridge, UK, leading a distributed team at Okta. Customer identity (CIAM), OAuth, OpenID Connect and secure cloud software.
+description: Engineering manager based near Cambridge, UK, specialising in customer identity (CIAM), OAuth, OpenID Connect and secure cloud software.
 profile_schema: true
 permalink: /about/
 ---
